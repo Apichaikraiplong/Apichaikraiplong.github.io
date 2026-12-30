@@ -2,10 +2,10 @@
 
 # Apichai Kraiplong (อภิชัย ไกรปล้อง)
 
-**Computer Science Student | Interactive Computer Graphics & 3D Web Developer**
+**Computer Science Student | Data Science · Machine Learning · NLP · 3D Web Graphics**
 
 [![Portfolio](https://img.shields.io/badge/Live_Portfolio-apichaikraiplong.github.io-0A66C2?style=for-the-badge&logo=githubpages&logoColor=white)](https://apichaikraiplong.github.io/)
-[![GitHub](https://img.shields.io/badge/GitHub-Apichaikraiplong-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Apichaikraiplong/Apichaikraiplong.github.io)
+[![GitHub](https://img.shields.io/badge/GitHub-Apichaikraiplong-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Apichaikraiplong)
 [![Email](https://img.shields.io/badge/Email-Apichai.kra%40ku.th-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:Apichai.kra@ku.th)
 
 </div>
@@ -28,23 +28,31 @@ B.S. in Computer Science, Faculty of Liberal Arts and Sciences
 
 ---
 
-## Skills
+## Skills & Interests
 
-### Programming Languages
+### Data Science, Machine Learning & NLP
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![Data Science](https://img.shields.io/badge/Data_Science-4B8BBE?style=flat-square&logo=databricks&logoColor=white)
+![Machine Learning](https://img.shields.io/badge/Machine_Learning-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
+![NLP](https://img.shields.io/badge/NLP-0F766E?style=flat-square&logo=huggingface&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)
+![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
+![Pandas](https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=white)
+![NumPy](https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white)
+![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=flat-square&logo=jupyter&logoColor=white)
+![SQL](https://img.shields.io/badge/SQL-4479A1?style=flat-square&logo=postgresql&logoColor=white)
+
+### Programming Languages & Tools
 ![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
 ![C++](https://img.shields.io/badge/C%2B%2B-00599C?style=flat-square&logo=cplusplus&logoColor=white)
 ![C](https://img.shields.io/badge/C-A8B9CC?style=flat-square&logo=c&logoColor=black)
+![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
 
 ### Computer Graphics & 3D
 ![WebGL](https://img.shields.io/badge/WebGL-990000?style=flat-square&logo=webgl&logoColor=white)
 ![Three.js](https://img.shields.io/badge/Three.js-000000?style=flat-square&logo=threedotjs&logoColor=white)
 ![Blender](https://img.shields.io/badge/Blender-F5792A?style=flat-square&logo=blender&logoColor=white)
 ![Graphic Design](https://img.shields.io/badge/Graphic_Design-FF6F61?style=flat-square&logo=adobe&logoColor=white)
-
-### Data & AI
-![Data Science](https://img.shields.io/badge/Data_Science-4B8BBE?style=flat-square&logo=databricks&logoColor=white)
-![Machine Learning](https://img.shields.io/badge/Machine_Learning-FF6F00?style=flat-square&logo=tensorflow&logoColor=white)
 
 ---
 
