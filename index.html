@@ -1,30 +1,525 @@
 <!DOCTYPE html>
-<html>
+<html lang="th">
 <head>
-<title>CV and Raster Graphics</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apichai Kraiplong — Portfolio & Interactive Computer Graphics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #f6f4ef;
+      --surface: rgba(255, 255, 255, 0.88);
+      --surface-solid: #ffffff;
+      --border: rgba(30, 41, 59, 0.08);
+      --border-hover: rgba(46, 111, 94, 0.28);
+      --text-primary: #1e293b;
+      --text-secondary: #526071;
+      --text-muted: #7c8999;
+      --accent: #2e6f5e;
+      --accent-soft: #e6f2ee;
+      --accent-hover: #235749;
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.06);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-primary);
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(167, 243, 208, 0.28), transparent 38%),
+        radial-gradient(circle at 88% 14%, rgba(253, 230, 138, 0.24), transparent 36%),
+        radial-gradient(circle at 50% 95%, rgba(186, 230, 253, 0.22), transparent 42%);
+      background-attachment: fixed;
+      line-height: 1.65;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 36px 24px 56px;
+    }
+
+    /* Hero Card */
+    .hero {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px 36px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .hero-info {
+      max-width: 660px;
+    }
+
+    .badge-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      letter-spacing: 0.02em;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.65rem, 3vw, 2.25rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+
+    .hero-subtitle {
+      font-size: 0.98rem;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .meta-row a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .meta-row a:hover {
+      text-decoration: underline;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.18s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(46, 111, 94, 0.22);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface-solid);
+      color: var(--text-primary);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-hover);
+      background: #fafaf8;
+      transform: translateY(-1px);
+    }
+
+    /* Main 2-column grid */
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .card h2 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+
+    .card-tag {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    /* Canvas section */
+    .canvas-frame {
+      background: #ffffff;
+      border: 1px solid rgba(30, 41, 59, 0.12);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: inset 0 1px 4px rgba(15, 23, 42, 0.04);
+    }
+
+    #canvas {
+      width: 100%;
+      max-width: 500px;
+      aspect-ratio: 1 / 1;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+      border: 1px solid rgba(30, 41, 59, 0.12);
+      image-rendering: pixelated;
+      cursor: crosshair;
+      background: #ffffff;
+    }
+
+    .controls-bar {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      background: rgba(246, 244, 239, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px;
+    }
+
+    .controls-bar span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    kbd {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 500;
+      background: #ffffff;
+      color: var(--text-primary);
+      border: 1px solid rgba(30, 41, 59, 0.16);
+      border-bottom-width: 2px;
+      border-radius: 5px;
+      padding: 1px 6px;
+    }
+
+    /* Skills pills */
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .pill {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: #f4f2ec;
+      border: 1px solid rgba(30, 41, 59, 0.07);
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .pill.accent {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: rgba(46, 111, 94, 0.14);
+    }
+
+    /* Demo list */
+    .demo-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .demo-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #fbfaf7;
+      border: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--text-primary);
+      transition: all 0.16s ease;
+    }
+
+    .demo-link:hover {
+      background: #ffffff;
+      border-color: var(--border-hover);
+      transform: translateX(3px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .demo-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: block;
+    }
+
+    .demo-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .demo-arrow {
+      color: var(--accent);
+      font-size: 0.95rem;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 36px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 880px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding: 24px;
+      }
+      .card {
+        padding: 22px;
+      }
+    }
+  </style>
 </head>
 <body>
+  <div class="container">
+    <!-- Hero / CV Header -->
+    <header class="hero">
+      <div class="hero-info">
+        <div class="badge-eyebrow">Computer Science · Kasetsart University</div>
+        <h1>อภิชัย ไกรปล้อง (Apichai Kraiplong)</h1>
+        <p class="hero-subtitle">
+          นิสิตวิทยาการคอมพิวเตอร์ มหาวิทยาลัยเกษตรศาสตร์ วิทยาเขตกำแพงแสน — สนใจด้าน Data Science, Machine Learning, NLP และ Interactive 3D Graphics
+        </p>
+        <div class="meta-row">
+          <span>Email: <a href="mailto:Apichai.kra@ku.th">Apichai.kra@ku.th</a></span>
+          <span>GitHub: <a href="https://github.com/Apichaikraiplong" target="_blank" rel="noopener">github.com/Apichaikraiplong</a></span>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="./bar-portfolio/index.html">เปิด 3D Bar Portfolio →</a>
+        <a class="btn btn-secondary" href="https://github.com/Apichaikraiplong/Apichaikraiplong.github.io" target="_blank" rel="noopener">GitHub Repo</a>
+      </div>
+    </header>
 
-<h1>My CV</h1>
-<p>ชื่อ-นามสกุล:อภิชัย ไกรปล้อง</p>
-<p>Email:Apichai.kra@ku.th</p>
-<p>GitHub:https://github.com/Apichaikraiplong/Apichaikraiplong.github.io</p>
-<p>Education:Kasetsart University</p>
-<br>
+    <!-- Main Content -->
+    <main class="grid">
+      <!-- Left: Interactive Raster Graphics Canvas -->
+      <section class="card">
+        <div class="card-header">
+          <h2>Interactive Computer Graphics</h2>
+          <span class="card-tag">24-Bit Sprite &amp; Raster Canvas</span>
+        </div>
 
-<h2>Interactive Computer Graphics</h2>
+        <div class="canvas-frame">
+          <canvas id="canvas" width="200" height="200"></canvas>
+        </div>
 
-<canvas id="canvas" width="200" height="200"
-style="width:500px; height:500px; border:1px solid #000; image-rendering: pixelated;">
-</canvas>
+        <div class="controls-bar" aria-label="Canvas Controls">
+          <span><strong>ลากเมาส์:</strong> วาดเส้น</span>
+          <span><kbd>←</kbd><kbd>→</kbd> หมุน</span>
+          <span><kbd>↑</kbd><kbd>↓</kbd> ย่อ/ขยาย</span>
+          <span><kbd>1</kbd> แดง · <kbd>2</kbd> เขียว · <kbd>3</kbd> น้ำเงิน · <kbd>E</kbd> ยางลบ</span>
+        </div>
+      </section>
 
-<script>
+      <!-- Right: Skills & Demos Directory -->
+      <div class="stack">
+        <section class="card">
+          <div class="card-header">
+            <h2>Interests &amp; Skills</h2>
+            <span class="card-tag">My CV</span>
+          </div>
+          <p style="font-size: 0.9rem; color: var(--text-secondary);">
+            Faculty of Liberal Arts and Sciences, Kasetsart University (Kamphaeng Saen Campus)
+          </p>
+          <div class="pill-group">
+            <span class="pill accent">Data Science</span>
+            <span class="pill accent">Machine Learning</span>
+            <span class="pill accent">NLP</span>
+            <span class="pill accent">Python</span>
+            <span class="pill">PyTorch</span>
+            <span class="pill">Scikit-learn</span>
+            <span class="pill">Pandas</span>
+            <span class="pill">NumPy</span>
+            <span class="pill">SQL</span>
+            <span class="pill">Java</span>
+            <span class="pill">C++</span>
+            <span class="pill">WebGL / Three.js</span>
+            <span class="pill">Blender</span>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2>Live Graphics &amp; 3D Demos</h2>
+            <span class="card-tag">8 Projects</span>
+          </div>
+          <ul class="demo-list">
+            <li>
+              <a class="demo-link" href="./bar-portfolio/index.html">
+                <div>
+                  <span class="demo-title">Classic Bar — Interactive 3D Portfolio</span>
+                  <span class="demo-desc">Full interactive 3D bar CV scene (Blender + Three.js)</span>
+                </div>
+                <span class="demo-arrow">→</span>
+              </a>
+            </li>
+            <li>
+              <a class="demo-link" href="./bar-portfolio/scene_bar.html">
+                <div>
+                  <span class="demo-title">Classic Bar — 3D Scene Only</span>
+                  <span class="demo-desc">Standalone 3D room viewer</span>
+                </div>
+                <span class="demo-arrow">→</span>
+              </a>
+            </li>
+            <li>
+              <a class="demo-link" href="./project/">
+                <div>
+                  <span class="demo-title">Next Gen Rendering — PBR Robot Viewer</span>
+                  <span class="demo-desc">Full PBR shader &amp; HDRI environment viewer</span>
+                </div>
+                <span class="demo-arrow">→</span>
+              </a>
+            </li>
+            <li>
+              <a class="demo-link" href="./demos/webgl/WebGL_PBR_pbr.html">
+                <div>
+                  <span class="demo-title">WebGL PBR Shader (External Files)</span>
+                  <span class="demo-desc">Load custom .glb models &amp; .exr/.hdr environments</span>
+                </div>
+                <span class="demo-arrow">→</span>
+              </a>
+            </li>
+            <li>
+              <a class="demo-link" href="./demos/webgl/gpuMesh_Vertex_UV_VertexColor.html">
+                <div>
+                  <span class="demo-title">3D Model Knight (Vertex Color &amp; UV)</span>
+                  <span class="demo-desc">Three.js BufferGeometry with vertex colors</span>
+                </div>
+                <span class="demo-arrow">→</span>
+              </a>
+            </li>
+            <li>
+              <a class="demo-link" href="./demos/webgl/gpuMesh.html">
+                <div>
+                  <span class="demo-title">3D Model Knight (OBJ Loader)</span>
+                  <span class="demo-desc">Three.js OBJLoader &amp; OrbitControls</span>
+                </div>
+                <span class="demo-arrow">→</span>
+              </a>
+            </li>
+            <li>
+              <a class="demo-link" href="./demos/webgl/my_paint1.html">
+                <div>
+                  <span class="demo-title">MyPaint Tool</span>
+                  <span class="demo-desc">2D interactive raster drawing tool</span>
+                </div>
+                <span class="demo-arrow">→</span>
+              </a>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      Apichai Kraiplong · <a href="https://github.com/Apichaikraiplong" target="_blank" rel="noopener">GitHub Profile</a> · <a href="mailto:Apichai.kra@ku.th">Apichai.kra@ku.th</a>
+    </footer>
+  </div>
+
+  <script>
 const canvas = document.getElementById('canvas');
 const ctx = canvas.getContext('2d');
 const imageData = ctx.createImageData(canvas.width, canvas.height);
 const pixels = imageData.data; // Array of color [R,G,B,A, R,G,B,A, ...]
 
 function putPixel(x, y, r, g, b, a = 255) {
+  if (x < 0 || x >= canvas.width || y < 0 || y >= canvas.height) return;
   const idx = (y * canvas.width + x) * 4; // หา index แรกของ pixel (x,y)
   pixels[idx] = r;
   pixels[idx + 1] = g;
@@ -36,7 +531,7 @@ function drawLine(x1, y1, x2, y2, r, g, b, a = 255) {
   const dx = Math.abs(x2 - x1);
   const dy = Math.abs(y2 - y1);
 
-  if(dx > dy) {
+  if (dx > dy) {
     const m = (y2 - y1) / (x2 - x1);
     const c = y1 - m * x1;
     for (let x = Math.min(x1, x2); x <= Math.max(x1, x2); x++) {
@@ -104,7 +599,6 @@ function drawSpriteRotationScale(sprite, x, y, degree, scaleX, scaleY, r, g, b, 
   for (let j = 0; j < sprite.length; j++) {
     for (let i = 0; i < sprite[j].length; i++) {
       if (sprite[j][i] === 1) {
-
         // Translate to center
         const cX = i - sprite[j].length / 2;
         const cY = j - sprite.length / 2;
@@ -114,10 +608,10 @@ function drawSpriteRotationScale(sprite, x, y, degree, scaleX, scaleY, r, g, b, 
         const x_rotated = Math.round(cX * Math.cos(rad) - cY * Math.sin(rad));
         const y_rotated = Math.round(cX * Math.sin(rad) + cY * Math.cos(rad));
 
-        //Scale
+        // Scale
         const x_rotated_scaled = Math.round(x_rotated * scaleX);
         const y_rotated_scaled = Math.round(y_rotated * scaleY);
-        drawEllipse(x_rotated_scaled + x, y_rotated_scaled + y, Math.round(scaleX), Math.round(scaleY), r, g, b, a); 
+        drawEllipse(x_rotated_scaled + x, y_rotated_scaled + y, Math.round(scaleX), Math.round(scaleY), r, g, b, a);
       }
     }
   }
@@ -127,7 +621,6 @@ function drawSprite24Bit(sprite, x, y) {
   for (let j = 0; j < sprite.length; j++) {
     for (let i = 0; i < sprite[j].length; i++) {
       const color = sprite[j][i];
-
       if (color !== null) {
         const r = (color >> 16) & 255;
         const g = (color >> 8) & 255;
@@ -149,120 +642,100 @@ function toScaledMousePos(posX, posY) {
 }
 
 const spaceInvaderSprite = [
-            [0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1],
-            [0, 1, 1, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1],
-            [0, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1],
-            [0, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1],
-            [0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1],
-            [0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1],
-            [0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1],
-            [0, 1, 1, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 0],
-            [1, 0, 1, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1, 1, 0, 1],
-            [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-            [1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1],
-            [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0],
-            [0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0],
-            [0, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0],
-            [0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0],
-        ];
-const smileSprite = 
-   [
-    [0, 0, 1, 1, 1, 1, 0, 0],
-    [0, 1, 0, 0, 0, 0, 1, 0],
-    [1, 0, 1, 0, 0, 1, 0, 1],
-    [1, 0, 0, 0, 0, 0, 0, 1],
-    [1, 0, 1, 0, 0, 1, 0, 1],
-    [1, 0, 0, 1, 1, 0, 0, 1],
-    [0, 1, 0, 0, 0, 0, 1, 0],
-    [0, 0, 1, 1, 1, 1, 0, 0],
-   ];
-const smileSprite24Bit = [
-  [null,       null,       0xB45309, 0xD97706, 0xD97706, 0xB45309, null,       null      ],
-  [null,       0xD97706,   0xFDE047, 0xFEF08A, 0xFEF08A, 0xFDE047, 0xD97706, null      ],
-  [0xB45309,   0xFDE047,   0x111827, 0xFDE047, 0xFDE047, 0x111827, 0xFDE047, 0xB45309  ],
-  [0xD97706,   0xFEF08A,   0x111827, 0xFEF08A, 0xFEF08A, 0x111827, 0xFEF08A, 0xD97706  ],
-  [0xD97706,   0xFDE047,   0xFDE047, 0xFDE047, 0xFDE047, 0xFDE047, 0xFDE047, 0xD97706  ],
-  [0xB45309,   0xFDE047,   0x111827, 0xFDE047, 0xFDE047, 0x111827, 0xFDE047, 0xB45309  ],
-  [null,       0xD97706,   0xFDE047, 0x111827, 0x111827, 0xFDE047, 0xD97706, null      ],
-  [null,       null,       0xB45309, 0xD97706, 0xD97706, 0xB45309, null,       null      ],
+  [0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1],
+  [0, 1, 1, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1],
+  [0, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1],
+  [0, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1],
+  [0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1],
+  [0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1],
+  [0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1],
+  [0, 1, 1, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 0],
+  [1, 0, 1, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1, 1, 0, 1],
+  [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+  [1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1],
+  [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0],
+  [0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0],
+  [0, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0],
+  [0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0],
 ];
 
-   let isDragging = false; 
-   let lastX = 0, lastY = 0; 
-   let r = 0, g = 0, b = 0; 
-   let degree = 0; 
-   let Scale = 1; 
-   let mouseX = 0, mouseY = 0; 
+const smileSprite = [
+  [0, 0, 1, 1, 1, 1, 0, 0],
+  [0, 1, 0, 0, 0, 0, 1, 0],
+  [1, 0, 1, 0, 0, 1, 0, 1],
+  [1, 0, 0, 0, 0, 0, 0, 1],
+  [1, 0, 1, 0, 0, 1, 0, 1],
+  [1, 0, 0, 1, 1, 0, 0, 1],
+  [0, 1, 0, 0, 0, 0, 1, 0],
+  [0, 0, 1, 1, 1, 1, 0, 0],
+];
 
+const smileSprite24Bit = [
+  [null,     null,     0xB45309, 0xD97706, 0xD97706, 0xB45309, null,     null    ],
+  [null,     0xD97706, 0xFDE047, 0xFEF08A, 0xFEF08A, 0xFDE047, 0xD97706, null    ],
+  [0xB45309, 0xFDE047, 0x111827, 0xFDE047, 0xFDE047, 0x111827, 0xFDE047, 0xB45309],
+  [0xD97706, 0xFEF08A, 0x111827, 0xFEF08A, 0xFEF08A, 0x111827, 0xFEF08A, 0xD97706],
+  [0xD97706, 0xFDE047, 0xFDE047, 0xFDE047, 0xFDE047, 0xFDE047, 0xFDE047, 0xD97706],
+  [0xB45309, 0xFDE047, 0x111827, 0xFDE047, 0xFDE047, 0x111827, 0xFDE047, 0xB45309],
+  [null,     0xD97706, 0xFDE047, 0x111827, 0x111827, 0xFDE047, 0xD97706, null    ],
+  [null,     null,     0xB45309, 0xD97706, 0xD97706, 0xB45309, null,     null    ],
+];
 
-canvas.addEventListener('click', (event) => { 
+let isDragging = false;
+let lastX = 0, lastY = 0;
+let r = 0, g = 0, b = 0;
+let degree = 0;
+let Scale = 1;
+let mouseX = 100, mouseY = 100;
+
+canvas.addEventListener('mousedown', (event) => {
+  isDragging = true;
+  const { x, y } = toScaledMousePos(event.clientX, event.clientY);
+  lastX = x;
+  lastY = y;
 });
 
-canvas.addEventListener('mousedown', (event) => { 
-    console.log('Mouse down', event.offsetX,event.offsetY);
-    isDragging = true;
-    const {x, y} = toScaledMousePos(event.clientX, event.clientY);
+canvas.addEventListener('mouseup', () => {
+  isDragging = false;
+});
+
+canvas.addEventListener('mouseleave', () => {
+  isDragging = false;
+});
+
+canvas.addEventListener('mousemove', (event) => {
+  const { x, y } = toScaledMousePos(event.clientX, event.clientY);
+  mouseX = x;
+  mouseY = y;
+  if (isDragging) {
+    drawLine(lastX, lastY, x, y, r, g, b);
     lastX = x;
     lastY = y;
-})
-
-canvas.addEventListener('mouseup', (event) => { 
-    console.log('Mouse up', event.offsetX,event.offsetY);
-    isDragging = false;
-})
-
-canvas.addEventListener('mousemove', (event) => {  
-     const {x, y} = toScaledMousePos(event.clientX, event.clientY);
-        mouseX = x;
-        mouseY = y;
-    if(isDragging == true){ 
-        drawLine(lastX, lastY, x, y, r, g, b); 
-        lastX = x;
-        lastY = y;
-        ctx.putImageData(imageData, 0, 0);}
+    ctx.putImageData(imageData, 0, 0);
+  }
 });
 
 window.addEventListener('keydown', (event) => {
-    console.log('Key down', event.key);
-    if(event.key === '1'){
-      r = 255; g = 0; b = 0; // Red
-    }
-    if(event.key === '2'){
-      r = 0; g = 255; b = 0; // Green
-    }
-    if(event.key === '3'){
-      r = 0; g = 0; b = 255; // Blue
-    }
-    if(event.key === 'e'){
-      r = 255; g = 255; b = 255; // White
-    }
-    if (event.key == 'ArrowLeft') {
-        degree -= 5;
-    }
-    if (event.key == 'ArrowRight') {
-        degree += 5;
-    }
-    if (event.key == 'ArrowUp') {
-        Scale += 0.1;
-    }
-    if (event.key == 'ArrowDown') {
-        Scale -= 0.1 ;
-    }
+  if (event.key === '1') { r = 255; g = 0; b = 0; }
+  if (event.key === '2') { r = 0; g = 255; b = 0; }
+  if (event.key === '3') { r = 0; g = 0; b = 255; }
+  if (event.key === 'e' || event.key === 'E') { r = 255; g = 255; b = 255; }
+  if (event.key === 'ArrowLeft') { event.preventDefault(); degree -= 5; }
+  if (event.key === 'ArrowRight') { event.preventDefault(); degree += 5; }
+  if (event.key === 'ArrowUp') { event.preventDefault(); Scale += 0.1; }
+  if (event.key === 'ArrowDown') { event.preventDefault(); Scale = Math.max(0.2, Scale - 0.1); }
 });
 
 ctx.putImageData(imageData, 0, 0);
 
 function animate() {
-//degree += 1; 
-drawRectFilled(0, 0, canvas.width - 1, canvas.height - 1, 255, 255, 255); 
-drawSprite24Bit(smileSprite24Bit, 50, 50); 
-drawSpriteRotationScale(spaceInvaderSprite, mouseX, mouseY, degree, Scale, Scale, 255, 0, 0); 
-ctx.putImageData(imageData, 0, 0); 
-requestAnimationFrame(animate); 
-
+  drawRectFilled(0, 0, canvas.width - 1, canvas.height - 1, 255, 255, 255);
+  drawSprite24Bit(smileSprite24Bit, 50, 50);
+  drawSpriteRotationScale(spaceInvaderSprite, mouseX, mouseY, degree, Scale, Scale, 46, 111, 94);
+  ctx.putImageData(imageData, 0, 0);
+  requestAnimationFrame(animate);
 }
-animate(); 
-
-</script>
+animate();
+  </script>
 </body>
 </html>
